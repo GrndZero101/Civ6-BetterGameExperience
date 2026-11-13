@@ -223,6 +223,7 @@ fn active() -> bool {
         // MP_helper.lua de MPH : la même décision chez tous les joueurs (ui_mph_pm.lua).
         || crate::drop_slot::pose()
         || crate::depart::interface_requise()
+        || crate::canaux::pose()
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -1187,6 +1188,10 @@ unsafe fn patch_ui(l: *mut c_void, chunk: &str, src: &[u8], what: &mut Vec<Strin
     if ESPIONS.load(Ordering::Relaxed) && ctx == "espionagesupport.lua" {
         what.push("taux de succès des espions avec l'évasion".into());
         return Some(patch_espions(src));
+    }
+    if is_file(chunk, "WorldViewPlotMessages.lua") && crate::canaux::pose() && crate::canaux::publier(l) {
+        what.push("option de partie BBG_CANALS_ON_HILLS relue (canal de Panama sur colline)".into());
+        return Some(append_blocks(src, &[crate::canaux::BLOC_LUA]));
     }
     if MERVEILLES.load(Ordering::Relaxed) && ctx == "productionhelper.lua" {
         what.push("rattrapage des merveilles ajouté".into());
