@@ -71,6 +71,7 @@ pub(crate) fn real_module() -> usize {
         crate::spectateurs::on_gamecore_loaded(h);
         crate::congres::on_gamecore_loaded(h);
         crate::drop_slot::on_gamecore_loaded(h);
+        crate::canaux::on_gamecore_loaded(h);
         crate::ui::on_gamecore_loaded();
         crate::citoyens::on_gamecore_loaded(h);
         crate::unites_promises::on_gamecore_loaded(h);
