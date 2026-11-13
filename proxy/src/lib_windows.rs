@@ -2,6 +2,7 @@
 
 mod absent_reactivation;
 mod avancement;
+mod canaux;
 mod carte;
 mod citoyens;
 mod citoyens_regle;
@@ -400,6 +401,7 @@ pub unsafe extern "system" fn DllMain(module: win::HMODULE, reason: u32, reserve
             empilement::on_proxy_unload();
             vision_guerre::on_proxy_unload();
             echange::on_proxy_unload();
+            canaux::on_proxy_unload();
             depart::on_proxy_unload();
             carte::on_proxy_unload();
             improvements::on_proxy_unload();
