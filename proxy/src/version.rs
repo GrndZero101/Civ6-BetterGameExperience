@@ -3,7 +3,9 @@
 //! changent la simulation, ne s'activeront que si tous les humains de la partie annoncent exactement
 //! la même : l'augmenter à chaque version qui change la simulation ou l'échange du salon.
 
-pub const VERSION: &str = "0.15.0";
+// FORK (GrndZero101/respin) : suffixe propre au fork, pour qu'un salon ne mélange jamais ce build et
+// BetterGameExperience officiel (correctifs POL différents). Ne pas remonter en amont.
+pub const VERSION: &str = "0.15.0-respin.1";
 
 /// Niveau de la protection des départs : un joueur qui part garde un emplacement humain
 /// (proxy/src/drop_slot.rs), l'hôte finit ses tours (startup_proxy/src/absent_turn.rs) et chaque
