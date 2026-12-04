@@ -157,6 +157,17 @@ so fork builds never join stock BGE lobbies. When Goaterino bumps the version, b
 Resolve by taking **upstream's new number plus our suffix**, e.g. upstream goes to `"0.11.0"` → we use
 `"0.11.0-respin.1"`. Keep the `// FORK` comment above it.
 
+**Upstream moved code to another file: `proxy/src/lib.rs` → `lib_windows.rs` (0.15.0 macOS port,
+05/12/26).** The macOS port cut `lib.rs` down to a few `include!`/`mod` lines and moved the module list
+and `DllMain` into `lib_windows.rs`, so our two lines there (`mod canaux;` and
+`canaux::on_proxy_unload();`) conflicted with a whole-file rewrite. Take upstream's `lib.rs` as it is
+(`git checkout --ours proxy/src/lib.rs`: during a rebase "ours" is upstream) and add our two lines to
+`lib_windows.rs` at the same spots: `mod canaux;` after `mod avancement;`, the unload call after
+`echange::on_proxy_unload();`. The canal patch is Windows-only, so it belongs there. The same move
+happened to `startup_proxy/src/lib.rs`, where we have nothing. Whenever a conflict looks like a
+rewrite of a whole file, check `git diff old-base upstream/main --stat` for a new file that took its
+content before resolving.
+
 ### Upstream rewrote its history (force-pushed `main`)
 
 It has happened: on 18/11/26 every upstream commit after 6 Nov came back with a new hash and the
