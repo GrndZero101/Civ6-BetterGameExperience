@@ -155,7 +155,18 @@ git rebase --abort
 **Likely conflict: `proxy/src/version.rs`.** The fork sets `VERSION` to `"<upstream version>-respin.N"`
 so fork builds never join stock BGE lobbies. When Goaterino bumps the version, both sides edit that line.
 Resolve by taking **upstream's new number plus our suffix**, e.g. upstream goes to `"0.11.0"` → we use
-`"0.11.0-respin.1"`. Keep the `// FORK` comment above it.
+`"0.11.0-respin.1"`. Keep the `// FORK` comment above it. Later bumps on the same upstream version
+(`-respin.2`, `-respin.3`: one-line `version.rs` commits) conflict again on the same line once
+upstream's number moves: `git rebase --skip` them, since `-respin.1` on the new number already sets
+us apart (0.16.0, 13/12/26; 0.13.0 dropped `-respin.2` the same way). Check `git show --stat` first
+that the commit touches nothing else.
+
+**Silent miscount: `MOVED` declared length (0.16.0, 13/12/26).** Our canal commit bumps the declared
+length of `MOVED` in `proxy/src/patch.rs` by 3 for its `FORK` rows. If upstream adds exactly 3 rows of
+its own, both sides make the *identical* edit (`168` → `171`) and git merges it with **no conflict**,
+leaving 174 rows declared as 171. `check_moved.py` (bge-uplift skill) and the stat footprint comparison
+in step 5 both catch it; `cargo build` would too. Fix the number in a `fixup!` of "Canals on Hills:
+addresses for game …" and `git rebase -i --autosquash <that commit>^` with `GIT_SEQUENCE_EDITOR=true`.
 
 **Upstream moved code to another file: `proxy/src/lib.rs` → `lib_windows.rs` (0.15.0 macOS port,
 05/12/26).** The macOS port cut `lib.rs` down to a few `include!`/`mod` lines and moved the module list
